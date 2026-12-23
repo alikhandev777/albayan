@@ -6,13 +6,15 @@ import { fmt, getMessages } from "@albayan/i18n";
 import { ApiError } from "@albayan/api-client";
 import { publicCatalogueBrand, publicCatalogueProducts } from "@albayan/api-client/fetch";
 import { NoResults } from "@/components/catalogue/no-results";
+import { BrandMark } from "@/components/marketing/brand-mark";
+import { CtaBand } from "@/components/marketing/cta-band";
 import { PageHeader } from "@/components/catalogue/page-header";
 import { Pager } from "@/components/catalogue/pager";
 import { ProductGrid } from "@/components/catalogue/product-grid";
 import { getSettings, tags } from "@/lib/api.server";
 import { assertLocale, localePath } from "@/lib/locale";
 import { buildMetadata } from "@/lib/seo";
-import { intParam, loc, qs } from "@/lib/utils";
+import { intParam, loc, productCountLabel, qs } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -51,15 +53,11 @@ export default async function BrandPage({ params, searchParams }: Props) {
   const claim = loc(b, "approvedClaim", locale);
   return (
     <>
-      <PageHeader title={name.text} titleLang={name.lang} crumbLabel={m.common.breadcrumb} crumbs={[{ label: m.common.home, href: localePath(locale) }, { label: m.brands.title, href: localePath(locale, "/brands") }, { label: name.text }]} />
-      <Container className="space-y-10 py-10">
-        <section className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start">
-          <div className="max-w-3xl space-y-4">
-            <h2 className="text-xl font-bold text-navy">{m.brands.coverage}</h2>
-            <p className="text-lg text-ink/90" lang={desc.lang}>{desc.text}</p>
-            {claim.text ? <Alert tone="info"><span lang={claim.lang}>{claim.text}</span></Alert> : null}
-          </div>
-          <div className="flex flex-wrap gap-3">
+      <PageHeader title={name.text} titleLang={name.lang} crumbLabel={m.common.breadcrumb} eyebrow={m.brands.title}
+        crumbs={[{ label: m.common.home, href: localePath(locale) }, { label: m.brands.title, href: localePath(locale, "/brands") }, { label: name.text }]}
+        meta={result.total > 0 ? [productCountLabel(m, result.total)] : []}
+        actions={
+          <>
             <Link href={localePath(locale, `/quote${qs({ type: "LAB_PRODUCTS", brand: name.text })}`)} className={buttonVariants({ variant: "primary", size: "lg" })}>
               {fmt(m.brands.requestBrandQuote, { brand: name.text })}
             </Link>
@@ -68,6 +66,15 @@ export default async function BrandPage({ params, searchParams }: Props) {
                 {m.product.manufacturerCatalogue}<ExternalLink className="size-4" aria-hidden />
               </a>
             ) : null}
+          </>
+        } />
+      <Container className="space-y-10 py-10">
+        <section className="sheet grid gap-6 rounded-sm p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:items-start lg:gap-10">
+          <BrandMark name={name.text} logo={b.logo} size="lg" />
+          <div className="max-w-3xl space-y-4">
+            <h2 className="text-xl font-bold text-navy">{m.brands.coverage}</h2>
+            <p className="text-lg leading-relaxed text-ink/90" lang={desc.lang}>{desc.text}</p>
+            {claim.text ? <Alert tone="info"><span lang={claim.lang}>{claim.text}</span></Alert> : null}
           </div>
         </section>
         {b.categories.length > 0 ? (
@@ -75,7 +82,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
             <ul className="flex flex-wrap gap-2">
               {b.categories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={localePath(locale, `/products${qs({ brand: slug, category: c.slug })}`)} className="rounded-full border border-navy/25 px-3 py-1.5 text-sm font-semibold text-navy hover:bg-mint" lang={loc(c, "name", locale).lang}>
+                  <Link href={localePath(locale, `/products${qs({ brand: slug, category: c.slug })}`)} className="inline-flex rounded-full border border-teal/25 bg-mint-soft px-4 py-2 text-sm font-semibold text-navy hover:border-teal hover:bg-mint" lang={loc(c, "name", locale).lang}>
                     {loc(c, "name", locale).text}
                   </Link>
                 </li>
@@ -93,6 +100,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
           <Pager page={result.page} totalPages={result.totalPages} m={m} hrefFor={(p) => `${localePath(locale, `/brands/${slug}`)}${qs({ page: p > 1 ? p : undefined })}`} />
         </section>
       </Container>
+      <CtaBand locale={locale} m={m} settings={settings} />
     </>
   );
 }
