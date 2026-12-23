@@ -1,0 +1,47 @@
+{
+  "name": "@albayan/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@albayan/api-client": "workspace:*",
+    "@albayan/i18n": "workspace:*",
+    "@albayan/ui": "workspace:*",
+    "@albayan/validation": "workspace:*",
+    "@hookform/resolvers": "^5.2.0",
+    "@tanstack/react-query": "^5.80.0",
+    "lucide-react": "^0.540.0",
+    "next": "^16.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.60.0",
+    "zod": "^4.0.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@albayan/config-tailwind": "workspace:*",
+    "@albayan/config-typescript": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.0",
+    "@albayan/config-eslint": "workspace:*",
+    "eslint": "^9.30.0"
+  }
+}

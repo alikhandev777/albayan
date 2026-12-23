@@ -1,0 +1,29 @@
+{
+  "name": "albayan",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @albayan/web test:e2e",
+    "db:generate": "pnpm --filter @albayan/database generate",
+    "db:migrate": "pnpm --filter @albayan/database migrate",
+    "db:seed": "pnpm --filter @albayan/database seed",
+    "db:studio": "pnpm --filter @albayan/database studio",
+    "api:openapi": "pnpm --filter @albayan/api openapi",
+    "api:generate": "pnpm api:openapi && pnpm --filter @albayan/api-client generate",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\" --ignore-path .gitignore",
+    "db:seed:products": "pnpm --filter @albayan/database seed:products"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.3"
+  }
+}

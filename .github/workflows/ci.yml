@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22
+  TEST_DATABASE_URL: postgres://albayan:albayan@localhost:5432/albayan_test
+  DATABASE_URL: postgres://albayan:albayan@localhost:5432/albayan_test
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: albayan, POSTGRES_PASSWORD: albayan, POSTGRES_DB: albayan_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U albayan" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # --- schema & contract freshness: generated artefacts must be committed and current ---
+      - name: Migrations are in sync with the Drizzle schema
+        run: |
+          pnpm db:generate
+          git diff --exit-code -- packages/database/migrations || (echo "Schema changed without a migration. Run pnpm db:generate and commit." && exit 1)
+      - name: Migrations apply to an empty database
+        run: pnpm db:migrate
+      - name: OpenAPI + Orval client are up to date
+        run: |
+          pnpm api:generate
+          git diff --exit-code -- packages/contracts packages/api-client/src/generated || (echo "API contract changed. Run pnpm api:generate and commit." && exit 1)
+
+      - name: Unit + integration tests (real PostgreSQL, includes concurrency tests)
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+  e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: albayan, POSTGRES_PASSWORD: albayan, POSTGRES_DB: albayan_e2e }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U albayan" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://albayan:albayan@localhost:5432/albayan_e2e
+      NODE_ENV: development
+      API_URL: http://localhost:4000
+      WEB_URL: http://localhost:3100
+      ADMIN_URL: http://localhost:3101
+      CORS_ALLOWED_ORIGINS: http://localhost:3100,http://localhost:3101
+      STORAGE_DRIVER: local
+      EMAIL_DRIVER: console
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      API_INTERNAL_URL: http://localhost:4000
+      NEXT_PUBLIC_ARABIC_ENABLED: "false"
+      NEXT_PUBLIC_ROBOTS_INDEX: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Prepare database and signing keys
+        run: |
+          pnpm db:migrate
+          pnpm --filter @albayan/database seed -- --demo
+          pnpm --filter @albayan/api --silent keys:generate >> "$GITHUB_ENV"
+      - name: Start API
+        run: |
+          (cd apps/api && pnpm exec tsx src/main.ts > ../../api.log 2>&1 &)
+          npx --yes wait-on http://localhost:4000/health/ready --timeout 60000
+      - name: Build and start web
+        run: |
+          pnpm --filter @albayan/web build
+          (cd apps/web && pnpm exec next start --port 3100 > ../../web.log 2>&1 &)
+          npx --yes wait-on http://localhost:3100/en --timeout 60000
+      - name: Browser tests (desktop + mobile, English; Arabic stays gated)
+        run: pnpm --filter @albayan/web test:e2e
+        env: { E2E_BASE_URL: "http://localhost:3100" }
+      - name: Admin browser tests (login, session restore, RFQ workflow, concurrent edit)
+        run: |
+          BOOTSTRAP_ADMIN_EMAIL=e2e-admin@example.test BOOTSTRAP_ADMIN_PASSWORD="e2e-correct-horse-battery" pnpm --filter @albayan/api --silent bootstrap-admin
+          pnpm --filter @albayan/admin build
+          (cd apps/admin && pnpm exec next start --port 3101 > ../../admin.log 2>&1 &)
+          npx --yes wait-on http://localhost:3101/login --timeout 60000
+          pnpm --filter @albayan/admin test:e2e
+        env: { NEXT_PUBLIC_ADMIN_API_URL: "http://localhost:4000", E2E_ADMIN_URL: "http://localhost:3101" }
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e-diagnostics, path: "api.log\nweb.log\napps/web/playwright-report\napps/web/test-results" }

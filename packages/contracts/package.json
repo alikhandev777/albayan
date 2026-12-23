@@ -1,0 +1,8 @@
+{
+  "name": "@albayan/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generated OpenAPI contract (source of truth for the network API). Regenerate with `pnpm api:openapi`; never edit by hand.",
+  "files": ["openapi.json"],
+  "exports": { "./openapi.json": "./openapi.json" }
+}

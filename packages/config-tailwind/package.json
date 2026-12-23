@@ -1,0 +1,7 @@
+{
+  "name": "@albayan/config-tailwind",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["theme.css"],
+  "exports": { "./theme.css": "./theme.css" }
+}

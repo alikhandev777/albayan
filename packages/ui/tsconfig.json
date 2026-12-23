@@ -1,0 +1,5 @@
+{
+  "extends": "@albayan/config-typescript/nextjs.json",
+  "compilerOptions": { "plugins": [], "incremental": false, "types": [] },
+  "include": ["src"]
+}

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@albayan/config-tailwind/theme.css";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/i18n/src";

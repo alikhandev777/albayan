@@ -1,0 +1,5 @@
+{
+  "extends": "@albayan/config-typescript/node.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler", "types": ["node", "vitest/globals"] },
+  "include": ["src", "scripts", "test", "vitest.config.ts", "tsup.config.ts"]
+}
