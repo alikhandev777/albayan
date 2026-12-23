@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { publicCatalogueBrands, publicCatalogueCategories, publicCatalogueContent, publicCatalogueSettings } from "@albayan/api-client/fetch";
+import { publicCatalogueBrands, publicCatalogueCategories, publicCatalogueContent, publicCatalogueFurniture, publicCatalogueSettings } from "@albayan/api-client/fetch";
 import { configureApi, type ContentResponseDto, type PublicSettingsDto } from "@albayan/api-client";
 import { API_INTERNAL_URL, REVALIDATE_SECONDS } from "./config";
 
@@ -18,3 +18,4 @@ export const getContent = cache(async (keys: string[]): Promise<ContentResponseD
 
 export const getBrands = cache(async () => (await publicCatalogueBrands(tags("brands"))).items);
 export const getCategories = cache(async (includeEmpty: boolean) => (await publicCatalogueCategories({ includeEmpty } as never, tags("categories"))).items);
+export const getFurniture = cache(async () => (await publicCatalogueFurniture(tags("furniture"))).items);

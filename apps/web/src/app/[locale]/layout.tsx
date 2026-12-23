@@ -6,7 +6,7 @@ import { Providers } from "@/components/providers";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { WhatsAppFab } from "@/components/site/whatsapp-fab";
-import { getSettings } from "@/lib/api.server";
+import { getBrands, getCategories, getFurniture, getSettings } from "@/lib/api.server";
 import { assertLocale, enabledLocales } from "@/lib/locale";
 import { buildMetadata, jsonLdScript, organizationJsonLd } from "@/lib/seo";
 import "../globals.css";
@@ -35,6 +35,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale: Locale = assertLocale((await params).locale, settings);
   const m = getMessages(locale);
   const starter = (locale === "ar" ? settings.whatsappStarterAr : null) ?? settings.whatsappStarterEn;
+  // Navigation data for the mega menus and footer. A catalogue outage must never take the whole shell down.
+  const [categories, brands, ranges] = await Promise.all([
+    getCategories(true).catch(() => []),
+    getBrands().catch(() => []),
+    getFurniture().catch(() => []),
+  ]);
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${latin.variable} ${arabic.variable}`}>
       <body className="min-h-dvh bg-white text-ink antialiased">
@@ -42,9 +48,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {m.common.skipToContent}
         </a>
         <Providers locale={locale} messages={m}>
-          <Header locale={locale} m={m} settings={settings} />
+          <Header locale={locale} m={m} settings={settings} categories={categories} brands={brands} ranges={ranges} />
           <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
-          <Footer locale={locale} m={m} settings={settings} />
+          <Footer locale={locale} m={m} settings={settings} categories={categories} ranges={ranges} />
           <WhatsAppFab number={settings.contact.whatsapp} message={starter} label={m.whatsappFallback} />
         </Providers>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd(settings))} />

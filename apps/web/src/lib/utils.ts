@@ -21,3 +21,8 @@ export function qs(params: Record<string, string | number | undefined | null>): 
   const s = u.toString();
   return s ? `?${s}` : "";
 }
+
+/** "{count} products" with the singular form for exactly one. */
+export function productCountLabel(m: { lab: { productCount: string }; marketing: { productCountOne: string } }, count: number): string {
+  return count === 1 ? m.marketing.productCountOne : m.lab.productCount.replace("{count}", String(count));
+}
