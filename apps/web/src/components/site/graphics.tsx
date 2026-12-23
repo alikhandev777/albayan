@@ -110,14 +110,12 @@ export const FURNITURE_GLYPH: Record<string, LucideIcon> = {
   PARTITIONS: DoorOpen,
 };
 
-/** Neutral branded stand-in for a missing approved image: category glyph on drafting paper. */
+/** Placeholder for a missing approved image: plain white panel with the category glyph. */
 export function GlyphTile({ slug, kind, className }: { slug?: string | null; kind?: string; className?: string }) {
   const Icon = kind ? (FURNITURE_GLYPH[kind] ?? Armchair) : glyphFor(slug);
   return (
-    <div aria-hidden className={`blueprint grid aspect-[4/3] place-items-center bg-mint text-teal ${className ?? ""}`}>
-      <span className="grid size-16 place-items-center rounded-full border-2 border-teal/40 bg-white/80">
-        <Icon className="size-8" strokeWidth={1.6} />
-      </span>
+    <div aria-hidden className={`grid aspect-[4/3] place-items-center bg-white text-navy/70 ${className ?? ""}`}>
+      <Icon className="size-14" strokeWidth={1.1} />
     </div>
   );
 }

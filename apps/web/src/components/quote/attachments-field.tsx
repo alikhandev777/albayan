@@ -83,7 +83,7 @@ export function AttachmentsField({ attachments, onChange, getLatest, defaultPurp
           {purposes.map((p) => <option key={p} value={p}>{m.quote.attachments.purposes[p]}</option>)}
         </Select>
       </div>
-      <label htmlFor={inputId} className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-navy/30 bg-surface-alt px-4 py-8 text-center transition-colors hover:border-teal hover:bg-mint has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-teal"
+      <label htmlFor={inputId} className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-navy/30 bg-white px-4 py-8 text-center transition-colors hover:border-teal hover:bg-mint has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-teal"
         onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); add(e.dataTransfer.files); }}>
         <Upload className="size-8 text-teal" aria-hidden />
         <span className="font-semibold text-navy">{m.quote.attachments.dropHere}</span>

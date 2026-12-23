@@ -28,14 +28,14 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
         meta={[fmt(m.marketing.brandsCount, { count: brands.length })]}>
         <p>{m.marketing.brandsHeroBody}</p>
       </PageHeader>
-      <Container className="py-14 lg:py-20">
+      <Container className="py-10 lg:py-12">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((b) => {
             const name = loc(b, "name", locale);
             const desc = loc(b, "description", locale);
             return (
               <li key={b.id} className="lift group relative flex flex-col rounded-xl border border-line bg-white shadow-card">
-                <div className="blueprint flex h-28 items-center justify-between gap-5 rounded-t-xl border-b border-line bg-mint-soft px-6">
+                <div className="blueprint flex h-28 items-center justify-between gap-5 rounded-t-xl border-b border-line bg-white px-6">
                   <BrandMark name={name.text} logo={b.logo} size={b.logo ? "lg" : "md"} />
                   {b.productCount > 0 ? <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-teal-dark shadow-card">{productCountLabel(m, b.productCount)}</span> : null}
                 </div>

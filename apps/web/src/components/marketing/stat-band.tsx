@@ -9,7 +9,6 @@ export function StatBand({ stats }: { stats: Array<{ value: string | number; lab
   if (shown.length === 0) return null;
   return (
     <section className="blueprint-dark relative overflow-hidden bg-navy-deep text-white">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-line to-transparent" />
       <Container>
         <dl className="grid grid-cols-2 divide-white/10 md:grid-cols-[repeat(var(--n),minmax(0,1fr))] md:divide-x rtl:md:divide-x-reverse" style={{ ["--n" as string]: shown.length }}>
           {shown.map((s, i) => (

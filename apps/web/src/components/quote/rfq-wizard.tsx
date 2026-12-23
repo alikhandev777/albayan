@@ -145,7 +145,7 @@ export function RfqWizard({ initialType, prefill, privacyNoticeVersion, whatsapp
         <nav aria-label={m.quote.title}>
           <ol className="flex flex-wrap gap-2">
             {steps.map((s, i) => (
-              <li key={s} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold", i === step ? "bg-teal text-white" : i < step ? "bg-mint text-teal-dark" : "bg-surface-alt text-muted")}>
+              <li key={s} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold", i === step ? "bg-teal text-white" : i < step ? "bg-mint text-teal-dark" : "bg-white text-muted")}>
                 <span className="grid size-5 place-items-center rounded-full bg-white/25 text-xs" aria-hidden>{i < step ? <Check className="size-3" /> : i + 1}</span>
                 {s}
               </li>
@@ -329,7 +329,7 @@ export function RfqWizard({ initialType, prefill, privacyNoticeVersion, whatsapp
           {/* ---------- Step 3: review & submit ---------- */}
           {step === 3 ? (
             <div className="space-y-6">
-              <dl className="grid gap-x-8 gap-y-2 rounded-lg border border-line bg-surface-alt p-5 text-sm sm:grid-cols-[auto_1fr]">
+              <dl className="grid gap-x-8 gap-y-2 rounded-lg border border-line bg-white p-5 text-sm sm:grid-cols-[auto_1fr]">
                 <dt className="font-semibold text-navy">{m.quote.stepType}</dt><dd>{m.quote.types[type]}</dd>
                 <dt className="font-semibold text-navy">{m.quote.contact.name}</dt><dd>{watch("contact.name")}</dd>
                 <dt className="font-semibold text-navy">{m.quote.contact.city}</dt><dd>{watch("contact.city")}</dd>

@@ -42,7 +42,7 @@ export default async function LabProductsPage({ params }: { params: Promise<{ lo
         {intro.text ? <p lang={intro.lang}>{intro.text}</p> : null}
       </PageHeader>
 
-      <Container as="section" className="py-14 lg:py-20">
+      <Container as="section" className="py-10 lg:py-12">
         <SectionHeading index="01" eyebrow={m.filters.category} title={m.lab.byApplication} body={k.categoriesBody} id="by-app" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {top.map((c) => {
@@ -51,7 +51,7 @@ export default async function LabProductsPage({ params }: { params: Promise<{ lo
             const Icon = glyphFor(c.slug);
             return (
               <li key={c.id} className="lift group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
-                <div aria-hidden className="blueprint relative flex h-32 items-center justify-between overflow-hidden border-b border-line bg-mint-soft px-6">
+                <div aria-hidden className="blueprint relative flex h-32 items-center justify-between overflow-hidden border-b border-line bg-white px-6">
                   <span className="grid size-14 place-items-center rounded-lg bg-white text-teal shadow-card transition-colors group-hover:bg-teal group-hover:text-white"><Icon className="size-7" strokeWidth={1.6} /></span>
                   <Icon strokeWidth={0.8} className="absolute -bottom-6 end-2 size-36 text-teal/15 transition-transform duration-500 group-hover:-translate-y-2" />
                 </div>
@@ -70,7 +70,7 @@ export default async function LabProductsPage({ params }: { params: Promise<{ lo
       </Container>
 
       {brands.length > 0 ? (
-        <section className="border-y border-line bg-surface-alt py-14 lg:py-20">
+        <section className="border-y border-line bg-white py-10 lg:py-12">
           <Container>
             <SectionHeading index="02" eyebrow={m.nav.brands} title={m.lab.byBrand} body={m.home.brandsIntro} id="by-brand" action={{ href: localePath(locale, "/brands"), label: k.brandsRibbonCta }} />
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

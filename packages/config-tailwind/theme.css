@@ -8,17 +8,17 @@
   --color-navy-soft: #24496d;
   --color-teal: #00766f;
   --color-teal-dark: #005a55;
-  --color-mint: #e5f3f1;
-  --color-mint-deep: #cfe8e4;
+  --color-mint: #ffffff;
+  --color-mint-deep: #ffffff;
   --color-white: #ffffff;
   /* Derived shades of the brief palette (no new hues): deep navy for stat bands, a lighter teal for line art only. */
   --color-navy-deep: #0d2840;
   --color-teal-line: #4fa8a1;
-  --color-mint-soft: #f2f9f8;
+  --color-mint-soft: #ffffff;
 
   --color-ink: #153654;
   --color-muted: #566879;
-  --color-line: #d6e3e1;
+  --color-line: #b9c6d0;
   --color-surface: #ffffff;
   --color-surface-alt: #f5faf9;
 
@@ -49,6 +49,12 @@
      pagination shifting sideways while data loads). Inner scroll areas such as wide tables keep their own bars. */
   html { scrollbar-width: none; -ms-overflow-style: none; overflow-x: clip; }
   html::-webkit-scrollbar { display: none; }
+  /* Pointer cursor on everything clickable (Tailwind 4 leaves buttons on the default arrow). */
+  button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"],
+  a[href], summary, select, label[for], label:has(input[type="checkbox"], input[type="radio"], input[type="file"]),
+  input[type="submit"], input[type="button"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="file"],
+  input[type="file"]::file-selector-button { cursor: pointer; }
+  :disabled, [aria-disabled="true"], [disabled] { cursor: not-allowed; }
   html { color: var(--color-ink); background: var(--color-white); -webkit-text-size-adjust: 100%; }
   body { font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; }
   /* Arabic needs more generous line height than Latin for the same size. */
@@ -79,17 +85,13 @@
   .lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease; }
   .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); border-color: var(--color-teal); }
   /* Technical-drawing paper: fine grid, used behind hero art and section bands. */
-  .blueprint { background-image: linear-gradient(to right, rgb(0 118 111 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 118 111 / 0.07) 1px, transparent 1px); background-size: 28px 28px; }
+  .blueprint { }
   /* Same paper, coarser and lighter, for dark (navy) bands. */
-  .blueprint-dark { background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px); background-size: 40px 40px; }
+  .blueprint-dark { }
   /* Drawing-sheet frame: thin outer rule with corner registration ticks, like a plotted technical sheet. */
   .sheet { position: relative; border: 1px solid var(--color-line); background: var(--color-white); box-shadow: var(--shadow-sheet); }
-  .sheet::before, .sheet::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--color-teal); pointer-events: none; }
-  .sheet::before { inset-block-start: -1px; inset-inline-start: -1px; border-block-start: 2px solid; border-inline-start: 2px solid; }
-  .sheet::after { inset-block-end: -1px; inset-inline-end: -1px; border-block-end: 2px solid; border-inline-end: 2px solid; }
   /* Section index label ("01 — Laboratory"), set in mono like a drawing reference. */
   .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-teal); }
-  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
   .eyebrow-dark { color: var(--color-mint); }
   /* Brand ribbon: two copies of the list slide by exactly one copy's width. Pauses on hover / focus. */
   .marquee { display: flex; width: max-content; animation: marquee var(--marquee-duration, 40s) linear infinite; }
@@ -97,9 +99,8 @@
   [dir="rtl"] .marquee { animation-direction: reverse; }
   .fade-edges { mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
   /* Underline that grows from the reading start on hover, for text links in dark bands and menus. */
-  .grow-line { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.3s ease; }
-  [dir="rtl"] .grow-line { background-position: 100% 100%; }
-  .grow-line:hover, .grow-line:focus-visible { background-size: 100% 1px; }
+  .grow-line { transition: color 0.2s ease; }
+  .grow-line:hover { color: var(--color-teal-dark); }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   /* Scroll-in reveal where supported; elsewhere content is simply visible. */

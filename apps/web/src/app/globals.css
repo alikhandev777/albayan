@@ -2,3 +2,6 @@
 @import "@albayan/config-tailwind/theme.css";
 @source "../../../../packages/ui/src";
 @source "../../../../packages/i18n/src";
+
+/* Mega menu stays shut after a click inside it until the pointer leaves (see mega-nav-closer.tsx). Unlayered, so it beats the hover utilities. */
+nav[data-closed] .mega-panel { visibility: hidden; opacity: 0; }

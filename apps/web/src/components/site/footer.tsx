@@ -21,8 +21,7 @@ export function Footer({ locale, m, settings, categories = [], ranges = [] }: Pr
   const item = "text-white/80 transition-colors hover:text-white";
   return (
     <footer className="relative mt-4 overflow-hidden bg-navy text-white">
-      <div aria-hidden className="blueprint-dark absolute inset-0 opacity-60" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal via-teal-line to-teal" />
+      <div aria-hidden className="hidden" />
       <Container className="relative grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-6">
           <Wordmark inverse />

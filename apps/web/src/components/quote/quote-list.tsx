@@ -17,7 +17,7 @@ export function QuoteList({ compact = false }: { compact?: boolean }) {
   if (!hydrated) return <p className="text-muted" role="status">{m.common.loading}</p>;
   if (items.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-navy/25 bg-surface-alt p-6 text-center">
+      <div className="rounded-lg border border-dashed border-navy/25 bg-white p-6 text-center">
         <p className="font-semibold text-navy">{m.quote.listEmpty}</p>
         <p className="mt-1 text-muted">{m.quote.listEmptyBody}</p>
         <Link href={localePath(locale, "/lab-products")} className="mt-3 inline-block font-semibold text-teal underline">{m.quote.browseProducts}</Link>

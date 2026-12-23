@@ -82,7 +82,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
             <ul className="flex flex-wrap gap-2">
               {b.categories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={localePath(locale, `/products${qs({ brand: slug, category: c.slug })}`)} className="inline-flex rounded-full border border-teal/25 bg-mint-soft px-4 py-2 text-sm font-semibold text-navy hover:border-teal hover:bg-mint" lang={loc(c, "name", locale).lang}>
+                  <Link href={localePath(locale, `/products${qs({ brand: slug, category: c.slug })}`)} className="inline-flex rounded-full border border-teal/25 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-teal hover:bg-mint" lang={loc(c, "name", locale).lang}>
                     {loc(c, "name", locale).text}
                   </Link>
                 </li>

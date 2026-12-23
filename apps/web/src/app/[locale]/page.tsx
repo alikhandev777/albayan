@@ -7,6 +7,7 @@ import { CatalogueImage } from "@/components/catalogue/image";
 import { ProductCard } from "@/components/catalogue/product-card";
 import { BrandRibbon } from "@/components/marketing/brand-ribbon";
 import { CtaBand } from "@/components/marketing/cta-band";
+import { HeroPhotos } from "@/components/marketing/hero-photos";
 import { HeroSheet } from "@/components/marketing/hero-sheet";
 import { ProcessSteps } from "@/components/marketing/process-steps";
 import { SectionHeading } from "@/components/marketing/section-heading";
@@ -17,6 +18,7 @@ import { SearchBox } from "@/components/site/search-box";
 import { getBrands, getCategories, getContent, getFurniture, getSettings, tags } from "@/lib/api.server";
 import { list, obj, text } from "@/lib/content";
 import { assertLocale, localePath } from "@/lib/locale";
+import { sitePhoto } from "@/lib/photos";
 import { buildMetadata } from "@/lib/seo";
 import { loc, productCountLabel } from "@/lib/utils";
 
@@ -55,6 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const abdos = brands.find((b) => b.slug === "abdos");
   const about = list<string>(blocks, "about.company", "paragraphs", locale);
   const aboutText = (f: string) => text(blocks, "about.company", f, locale);
+  const photos = { lab: sitePhoto("hero-lab"), room: sitePhoto("hero-room") };
   const headline = hero("headline", m.meta.tagline);
   const intro = hero("intro", "");
 
@@ -66,33 +69,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="blueprint relative overflow-hidden bg-gradient-to-b from-mint via-mint-soft to-white">
-        <Container className="relative grid items-center gap-14 pb-20 pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-24 lg:pt-16">
-          <div className="space-y-7">
-            <p className="eyebrow rise">{m.home.eyebrow}</p>
-            <h1 className="rise text-[2.6rem] font-bold leading-[1.04] tracking-tight text-navy sm:text-6xl" style={{ ["--d" as string]: "0.06s" }} lang={headline.lang}>{headline.text}</h1>
-            {intro.text ? <p className="rise max-w-xl text-lg leading-relaxed text-muted" style={{ ["--d" as string]: "0.14s" }} lang={intro.lang}>{intro.text}</p> : null}
+      <section className="relative flex overflow-hidden bg-white lg:min-h-[calc(100dvh-7.5rem)]">
+        <Container className="relative grid w-full items-center gap-10 py-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:py-8">
+          <div className="space-y-5 lg:space-y-5">
+            <h1 className={cn("rise text-[2.4rem] font-bold leading-[1.06] tracking-tight sm:text-5xl xl:text-[3.4rem] lg:[@media(max-height:820px)]:text-[2.5rem] lg:[@media(max-height:820px)]:leading-[1.08]", "text-navy")} style={{ ["--d" as string]: "0.06s" }} lang={headline.lang}>{headline.text}</h1>
+            {intro.text ? <p className={cn("rise max-w-xl text-base leading-relaxed lg:[@media(max-height:820px)]:line-clamp-3 sm:text-lg lg:[@media(max-height:820px)]:text-base", "text-muted")} style={{ ["--d" as string]: "0.14s" }} lang={intro.lang}>{intro.text}</p> : null}
             <div className="rise flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "0.22s" }}>
-              <Link href={localePath(locale, "/lab-products")} className={cn(buttonVariants({ variant: "navy", size: "lg" }), "shadow-card")}>
+              <Link href={localePath(locale, "/lab-products")} className={cn(buttonVariants({ variant: "navy", size: "lg" }))}>
                 <FlaskConical className="size-5" aria-hidden /> {hero("primaryCta", m.nav.labProducts).text}
               </Link>
-              <Link href={localePath(locale, "/furniture")} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-white/80")}>
+              <Link href={localePath(locale, "/furniture")} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-white")}>
                 <Armchair className="size-5" aria-hidden /> {hero("secondaryCta", m.nav.furniture).text}
               </Link>
             </div>
-            <div className="rise max-w-xl space-y-3 rounded-lg border border-line bg-white/90 p-3 shadow-card backdrop-blur" style={{ ["--d" as string]: "0.3s" }}>
+            <div className="rise max-w-xl space-y-3" style={{ ["--d" as string]: "0.3s" }}>
               <SearchBox locale={locale} placeholder={k.heroSearchHint} label={m.header.searchLabel} submitLabel={m.common.search} />
               {topCategories.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2 px-1 text-sm">
+                <div className="flex flex-wrap items-center gap-2 px-1 text-sm lg:[@media(max-height:820px)]:hidden">
                   <span className="font-semibold text-muted">{k.heroPopular}:</span>
                   {topCategories.slice(0, 4).map((c) => (
-                    <Link key={c.id} href={localePath(locale, `/lab-products/${c.slug}`)} className="rounded-full bg-mint px-3 py-1 font-medium text-navy hover:bg-mint-deep" lang={loc(c, "name", locale).lang}>{loc(c, "name", locale).text}</Link>
+                    <Link key={c.id} href={localePath(locale, `/lab-products/${c.slug}`)} className="rounded-full border border-navy/40 bg-white px-3 py-1 font-medium text-navy hover:bg-mint-deep" lang={loc(c, "name", locale).lang}>{loc(c, "name", locale).text}</Link>
                   ))}
                 </div>
               ) : null}
             </div>
           </div>
-          <HeroSheet m={m} />
+          {photos.lab && photos.room ? <HeroPhotos m={m} lab={photos.lab} room={photos.room} /> : <HeroSheet m={m} />}
         </Container>
       </section>
 
@@ -110,7 +112,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       ) : null}
 
       {/* ── 01 Two business lines ────────────────────────────── */}
-      <Container as="section" className="py-16 lg:py-24">
+      <Container as="section" className="py-10 lg:py-14">
         <SectionHeading index="01" eyebrow={k.linesEyebrow} title={k.linesTitle} body={k.linesBody} />
         <div className="grid gap-6 lg:grid-cols-2">
           {[
@@ -123,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               cta: k.furnitureLineCta, includes: k.furnitureLineIncludes, items: ranges.slice(0, 6).map((r) => ({ key: r.id, href: `/furniture/${r.slug}`, label: loc(r, "name", locale) })),
             },
           ].map((line, i) => (
-            <article key={line.href} className={cn("reveal group relative flex flex-col overflow-hidden rounded-xl border p-8 sm:p-10", i === 0 ? "border-navy bg-navy text-white" : "border-line bg-mint-soft text-navy")}>
+            <article key={line.href} className={cn("reveal group relative flex flex-col overflow-hidden rounded-xl border p-8 sm:p-10", i === 0 ? "border-navy bg-navy text-white" : "border-line bg-white text-navy")}>
               <div aria-hidden className={cn("absolute inset-0", i === 0 ? "blueprint-dark" : "blueprint")} />
               <line.Icon aria-hidden strokeWidth={0.8} className={cn("absolute -end-6 -top-6 size-48 transition-transform duration-500 group-hover:rotate-6", i === 0 ? "text-white/[0.06]" : "text-teal/10")} />
               <div className="relative flex flex-1 flex-col gap-5">
@@ -139,7 +141,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       {line.items.map((it) => (
                         <li key={it.key}>
                           <Link href={localePath(locale, it.href)} className={cn("group/l inline-flex items-center gap-2 text-[0.95rem] font-medium", i === 0 ? "text-white/90 hover:text-white" : "text-navy hover:text-teal-dark")} lang={it.label.lang}>
-                            <span aria-hidden className={cn("size-1.5 rotate-45", i === 0 ? "bg-teal-line" : "bg-teal")} />
                             <span className="grow-line">{it.label.text}</span>
                           </Link>
                         </li>
@@ -169,7 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ── 02 Categories bento ──────────────────────────────── */}
       {topCategories.length > 0 ? (
-        <Container as="section" className="py-16 lg:py-24">
+        <Container as="section" className="py-10 lg:py-14">
           <SectionHeading index="02" eyebrow={k.categoriesEyebrow} title={m.home.categoriesTitle} body={k.categoriesBody} action={{ href: localePath(locale, "/lab-products"), label: m.common.viewAll }} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {lead.map((c) => {
@@ -177,12 +178,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               const desc = loc(c, "description", locale);
               const Icon = glyphFor(c.slug);
               return (
-                <li key={c.id} className="lift reveal group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-xl border border-line bg-white p-7 shadow-card sm:col-span-1 lg:col-span-2">
-                  <div aria-hidden className="blueprint absolute inset-y-0 end-0 w-1/2 bg-mint-soft [mask-image:linear-gradient(to_left,#000,transparent)] rtl:[mask-image:linear-gradient(to_right,#000,transparent)]" />
-                  <Icon aria-hidden strokeWidth={0.9} className="absolute -bottom-6 end-4 size-40 text-teal/15 transition-transform duration-500 group-hover:-translate-y-2" />
+                <li key={c.id} className="lift reveal group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-xl border border-navy/40 bg-white p-7 sm:col-span-1 lg:col-span-2">
                   <div className="relative flex items-start justify-between gap-4">
                     <span className="grid size-14 place-items-center rounded-lg bg-navy text-white transition-colors group-hover:bg-teal"><Icon className="size-7" strokeWidth={1.6} aria-hidden /></span>
-                    {c.productCount > 0 ? <span className="rounded-full bg-mint px-3 py-1 text-xs font-bold text-teal-dark">{productCountLabel(m, c.productCount)}</span> : null}
+                    {c.productCount > 0 ? <span className="rounded-full border border-navy px-3 py-1 text-xs font-bold text-navy">{productCountLabel(m, c.productCount)}</span> : null}
                   </div>
                   <div className="relative max-w-sm space-y-2">
                     <h3 className="text-2xl font-bold leading-snug text-navy"><Link href={localePath(locale, `/lab-products/${c.slug}`)} className="after:absolute after:inset-0" lang={name.lang}>{name.text}</Link></h3>
@@ -197,10 +196,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               const desc = loc(c, "description", locale);
               const Icon = glyphFor(c.slug);
               return (
-                <li key={c.id} className="lift reveal group relative flex flex-col gap-4 rounded-xl border border-line bg-white p-6 shadow-card">
+                <li key={c.id} className="lift reveal group relative flex flex-col gap-4 rounded-xl border border-navy/40 bg-white p-6">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-11 place-items-center rounded-md bg-mint text-teal transition-colors group-hover:bg-teal group-hover:text-white"><Icon className="size-5" strokeWidth={1.7} aria-hidden /></span>
-                    <ArrowUpRight className="size-5 text-line transition-colors group-hover:text-teal rtl:-scale-x-100" aria-hidden />
+                    <span className="grid size-11 place-items-center rounded-md bg-navy text-white transition-colors group-hover:bg-teal"><Icon className="size-5" strokeWidth={1.7} aria-hidden /></span>
+                    <ArrowUpRight className="size-5 text-navy/40 transition-colors group-hover:text-teal rtl:-scale-x-100" aria-hidden />
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-semibold leading-snug text-navy"><Link href={localePath(locale, `/lab-products/${c.slug}`)} className="after:absolute after:inset-0" lang={name.lang}>{name.text}</Link></h3>
@@ -212,7 +211,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             })}
             {restCats.length % 4 !== 0 ? (
               <li className={cn("relative flex flex-col justify-between gap-5 overflow-hidden rounded-xl bg-navy p-6 text-white", ["", "lg:col-span-3", "lg:col-span-2", ""][restCats.length % 4])}>
-                <div aria-hidden className="blueprint-dark absolute inset-0" />
+                
                 <div className="relative space-y-2">
                   <p className="text-lg font-bold leading-snug">{m.search.sendItemCode}</p>
                   <p className="text-sm text-white/75">{m.lab.noProductsHelp}</p>
@@ -228,7 +227,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ── 03 Product rail ──────────────────────────────────── */}
       {rail.length > 0 ? (
-        <section className="border-y border-line bg-surface-alt py-16 lg:py-24">
+        <section className="border-y border-line bg-white py-10 lg:py-14">
           <Container>
             <SectionHeading index="03" eyebrow={k.featuredEyebrow} title={k.featuredTitle} body={k.featuredBody} action={{ href: localePath(locale, "/products"), label: m.lab.allProducts }} />
             <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [&>li]:w-[78%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[45%] lg:[&>li]:w-[calc((100%-3.75rem)/4)]">
@@ -253,7 +252,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       ) : null}
 
       {/* ── 04 Sectors ───────────────────────────────────────── */}
-      <Container as="section" className="py-16 lg:py-24">
+      <Container as="section" className="py-10 lg:py-14">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <SectionHeading index="04" eyebrow={k.sectorsEyebrow} title={k.sectorsTitle} body={k.sectorsBody} className="lg:mb-0 lg:flex-col lg:items-start" />
           <SectorGrid m={m} />
@@ -261,7 +260,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </Container>
 
       {/* ── 05 Process ───────────────────────────────────────── */}
-      <section className="blueprint relative border-y border-line bg-mint-soft py-16 lg:py-24">
+      <section className="blueprint relative border-y border-line bg-white py-10 lg:py-14">
         <Container>
           <SectionHeading index="05" eyebrow={k.processEyebrow} title={k.processTitle} body={k.processBody} action={{ href: localePath(locale, "/quote"), label: k.processCta }} />
           <ProcessSteps m={m} />
@@ -270,7 +269,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ── 06 Projects ──────────────────────────────────────── */}
       {projects.items.length > 0 ? (
-        <Container as="section" className="py-16 lg:py-24">
+        <Container as="section" className="py-10 lg:py-14">
           <SectionHeading index="06" eyebrow={m.projects.title} title={sec("projects").title ?? m.projects.title} body={sec("projects").body} action={{ href: localePath(locale, "/projects"), label: sec("projects").cta ?? m.common.viewAll }} />
           <ul className="grid gap-6 sm:grid-cols-3">
             {projects.items.map((p) => {

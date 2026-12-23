@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Check } from "lucide-react";
 import { QUANTITY_UNITS, type QuantityUnit } from "@albayan/validation";
 import { Alert, Button, Input, Select, Ltr, buttonVariants, cn } from "@albayan/ui";
 import { useI18n } from "@/lib/i18n";
@@ -52,7 +51,7 @@ export function AddToQuote({ productId, slug, name, code, brand, variants, quote
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
       {variants.length > 0 ? (
         <fieldset className="space-y-3">
           <legend className="mb-1 text-base font-semibold text-navy">{m.product.chooseOption}</legend>
@@ -78,7 +77,7 @@ export function AddToQuote({ productId, slug, name, code, brand, variants, quote
         </fieldset>
       ) : null}
 
-      <div className="grid grid-cols-[1fr_1fr] gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[7rem_1fr_1fr]">
         <div className="space-y-1.5">
           <label htmlFor={`${uid}-qty`} className="block text-sm font-semibold text-navy">{m.product.quantity}</label>
           <Input id={`${uid}-qty`} inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} aria-invalid={!qtyValid} dir="ltr" />
@@ -97,16 +96,17 @@ export function AddToQuote({ productId, slug, name, code, brand, variants, quote
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <Button type="submit" size="lg">{m.product.addToQuote}</Button>
-        <Link href={quoteHref} className={buttonVariants({ variant: "outline", size: "lg" })}>{m.product.requestQuote}</Link>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Button type="submit" size="lg" className="w-full">{m.product.addToQuote}</Button>
+        <Link href={quoteHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>{m.product.requestQuote}</Link>
       </div>
 
-      <div aria-live="polite" className="min-h-0">
+      {/* display: contents keeps the live region in place without adding an empty gap under the buttons */}
+      <div aria-live="polite" className="contents">
         {status === "needVariant" ? <Alert tone="warning" role="alert">{m.product.optionRequired}</Alert> : null}
         {status === "full" ? <Alert tone="warning" role="alert">{fmt(m.quote.validation.tooMany)}</Alert> : null}
         {status === "added" ? (
-          <Alert tone="success" title={<span className="inline-flex items-center gap-2"><Check className="size-4" aria-hidden />{m.product.added}</span>}>
+          <Alert tone="success" title={m.product.added}>
             <Link href={quoteHref} className="font-semibold underline">{m.product.viewQuote}</Link>
           </Alert>
         ) : null}

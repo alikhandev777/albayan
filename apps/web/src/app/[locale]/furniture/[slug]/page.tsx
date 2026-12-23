@@ -96,7 +96,7 @@ export default async function FurnitureDetailPage({ params }: Props) {
             <h2 id="proc" className="mb-4 text-2xl font-bold text-navy">{m.furniture.howItWorks}</h2>
             <ol className="grid gap-3 md:grid-cols-5">
               {process.map((p, i) => (
-                <li key={i} className="rounded-lg border border-line bg-surface-alt p-4 text-sm">
+                <li key={i} className="rounded-lg border border-line bg-white p-4 text-sm">
                   <span className="mb-2 grid size-8 place-items-center rounded-full bg-teal font-bold text-white" aria-hidden>{i + 1}</span>
                   {p}
                 </li>

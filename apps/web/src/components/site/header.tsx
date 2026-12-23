@@ -76,14 +76,14 @@ export function Header({ locale, m, settings, categories = [], brands = [], rang
             </div>
           </Container>
         </div>
-        <SearchRow homePath={localePath(locale)}>
-          <div className="border-t border-line bg-surface-alt">
-            <Container className="py-2">
-              <SearchBox locale={locale} placeholder={m.header.searchPlaceholder} label={m.header.searchLabel} submitLabel={m.common.search} />
-            </Container>
-          </div>
-        </SearchRow>
       </header>
+      <SearchRow homePath={localePath(locale)}>
+        <div className="border-b border-line bg-white">
+          <Container className="py-2">
+            <SearchBox locale={locale} placeholder={m.header.searchPlaceholder} label={m.header.searchLabel} submitLabel={m.common.search} />
+          </Container>
+        </div>
+      </SearchRow>
     </>
   );
 }

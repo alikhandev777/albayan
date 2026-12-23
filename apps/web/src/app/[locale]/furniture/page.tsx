@@ -35,7 +35,7 @@ export default async function FurniturePage({ params }: { params: Promise<{ loca
         <p>{m.furniture.intro}</p>
       </PageHeader>
 
-      <Container as="section" className="grid gap-10 py-14 lg:grid-cols-[1fr_20rem] lg:py-20">
+      <Container as="section" className="grid gap-10 py-10 lg:grid-cols-[1fr_20rem] lg:py-12">
         <ul className="grid gap-6 md:grid-cols-2">
           {items.map((f, i) => {
             const name = loc(f, "name", locale);
@@ -57,7 +57,7 @@ export default async function FurniturePage({ params }: { params: Promise<{ loca
             );
           })}
         </ul>
-        <aside className="lg:sticky lg:top-40 lg:self-start">
+        <aside className="lg:self-start">
           <div className="sheet rounded-sm p-6">
             <h2 className="mb-4 text-lg font-bold text-navy">{k.furnitureNeedTitle}</h2>
             <ul className="space-y-3">
@@ -68,7 +68,7 @@ export default async function FurniturePage({ params }: { params: Promise<{ loca
         </aside>
       </Container>
 
-      <section className="blueprint border-y border-line bg-mint-soft py-14 lg:py-20">
+      <section className="blueprint border-y border-line bg-white py-10 lg:py-12">
         <Container>
           <SectionHeading eyebrow={k.processEyebrow} title={k.processTitle} body={k.processBody} />
           <ProcessSteps m={m} />

@@ -14,12 +14,8 @@ export function CtaBand({ locale, m, settings, title, body, uploadLabel }: { loc
   const c = settings.contact;
   const starter = (locale === "ar" ? settings.whatsappStarterAr : null) ?? settings.whatsappStarterEn;
   return (
-    <Container as="section" className="py-14 lg:py-20">
+    <Container as="section" className="py-10 lg:py-12">
       <div className="relative overflow-hidden rounded-xl bg-navy text-white shadow-sheet">
-        <div aria-hidden className="blueprint-dark absolute inset-0" />
-        <svg aria-hidden viewBox="0 0 400 400" className="absolute -end-24 -top-24 size-[26rem] text-teal-line/30" fill="none" stroke="currentColor" strokeWidth="1">
-          <circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" strokeDasharray="4 6" /><path d="M200 20 V380 M20 200 H380" strokeDasharray="2 8" />
-        </svg>
         <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:p-16">
           <div className="space-y-4">
             <p className="eyebrow eyebrow-dark">{m.marketing.ctaEyebrow}</p>

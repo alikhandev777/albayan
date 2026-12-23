@@ -19,13 +19,13 @@ export function SectorGrid({ m }: { m: Messages }) {
   return (
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
       {sectorList(m).map(({ Icon, label }) => (
-        <li key={label} className="group flex min-h-32 flex-col justify-between gap-6 bg-white p-5 transition-colors hover:bg-mint-soft">
+        <li key={label} className="group flex min-h-32 flex-col justify-between gap-6 bg-white p-5 transition-colors hover:text-teal">
           <Icon className="size-7 text-teal transition-transform group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden />
           <span className="font-semibold leading-snug text-navy">{label}</span>
         </li>
       ))}
       {/* filler keeps the 4-column grid visually closed with 7 sectors */}
-      <li aria-hidden className="blueprint hidden bg-mint-soft lg:block" />
+      <li aria-hidden className="blueprint hidden bg-white lg:block" />
     </ul>
   );
 }
