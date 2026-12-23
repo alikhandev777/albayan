@@ -12,7 +12,7 @@ import { ProductGrid } from "@/components/catalogue/product-grid";
 import { getSettings, tags } from "@/lib/api.server";
 import { assertLocale, localePath } from "@/lib/locale";
 import { buildMetadata } from "@/lib/seo";
-import { intParam, loc, one, qs } from "@/lib/utils";
+import { intParam, loc, one, productCountLabel, qs } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string; category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -53,7 +53,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const base = localePath(locale, `/lab-products/${category}`);
   return (
     <>
-      <PageHeader title={name.text} titleLang={name.lang} crumbLabel={m.common.breadcrumb}
+      <PageHeader title={name.text} titleLang={name.lang} crumbLabel={m.common.breadcrumb} eyebrow={m.lab.title}
+        meta={result.total > 0 ? [productCountLabel(m, result.total)] : []}
         crumbs={[{ label: m.common.home, href: localePath(locale) }, { label: m.lab.title, href: localePath(locale, "/lab-products") }, ...c.ancestors.map((a) => ({ label: loc(a, "name", locale).text, href: localePath(locale, `/lab-products/${a.slug}`) })), { label: name.text }]}>
         {desc.text ? <p lang={desc.lang}>{desc.text}</p> : null}
       </PageHeader>
