@@ -11,6 +11,10 @@
   --color-mint: #e5f3f1;
   --color-mint-deep: #cfe8e4;
   --color-white: #ffffff;
+  /* Derived shades of the brief palette (no new hues): deep navy for stat bands, a lighter teal for line art only. */
+  --color-navy-deep: #0d2840;
+  --color-teal-line: #4fa8a1;
+  --color-mint-soft: #f2f9f8;
 
   --color-ink: #153654;
   --color-muted: #566879;
@@ -34,6 +38,8 @@
 
   --shadow-card: 0 1px 2px rgb(21 54 84 / 0.06), 0 2px 8px rgb(21 54 84 / 0.05);
   --shadow-pop: 0 8px 28px rgb(21 54 84 / 0.16);
+  --shadow-sheet: 0 1px 0 rgb(21 54 84 / 0.04), 0 24px 60px -24px rgb(21 54 84 / 0.28);
+  --radius-xl: 1.25rem;
 
   --breakpoint-3xl: 112rem;
 }
@@ -74,6 +80,28 @@
   .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); border-color: var(--color-teal); }
   /* Technical-drawing paper: fine grid, used behind hero art and section bands. */
   .blueprint { background-image: linear-gradient(to right, rgb(0 118 111 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 118 111 / 0.07) 1px, transparent 1px); background-size: 28px 28px; }
+  /* Same paper, coarser and lighter, for dark (navy) bands. */
+  .blueprint-dark { background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px); background-size: 40px 40px; }
+  /* Drawing-sheet frame: thin outer rule with corner registration ticks, like a plotted technical sheet. */
+  .sheet { position: relative; border: 1px solid var(--color-line); background: var(--color-white); box-shadow: var(--shadow-sheet); }
+  .sheet::before, .sheet::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--color-teal); pointer-events: none; }
+  .sheet::before { inset-block-start: -1px; inset-inline-start: -1px; border-block-start: 2px solid; border-inline-start: 2px solid; }
+  .sheet::after { inset-block-end: -1px; inset-inline-end: -1px; border-block-end: 2px solid; border-inline-end: 2px solid; }
+  /* Section index label ("01 — Laboratory"), set in mono like a drawing reference. */
+  .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-teal); }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+  .eyebrow-dark { color: var(--color-mint); }
+  /* Brand ribbon: two copies of the list slide by exactly one copy's width. Pauses on hover / focus. */
+  .marquee { display: flex; width: max-content; animation: marquee var(--marquee-duration, 40s) linear infinite; }
+  .marquee-host:hover .marquee, .marquee-host:focus-within .marquee { animation-play-state: paused; }
+  [dir="rtl"] .marquee { animation-direction: reverse; }
+  .fade-edges { mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  /* Underline that grows from the reading start on hover, for text links in dark bands and menus. */
+  .grow-line { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.3s ease; }
+  [dir="rtl"] .grow-line { background-position: 100% 100%; }
+  .grow-line:hover, .grow-line:focus-visible { background-size: 100% 1px; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   /* Scroll-in reveal where supported; elsewhere content is simply visible. */
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
@@ -83,3 +111,4 @@
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
