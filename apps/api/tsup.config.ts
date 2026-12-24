@@ -9,7 +9,7 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   // Workspace packages ship as TypeScript source, so they are bundled into the API artifact.
-  noExternal: [/^@albayan\//],
+  noExternal: [/^@albayan\//, "jose"],
   // Optional Nest peers that are only loaded when the matching feature is used.
   external: ["@nestjs/microservices", "@nestjs/websockets", "@nestjs/platform-express", "class-transformer", "class-validator", "@fastify/static", "@fastify/view"],
 });
