@@ -62,6 +62,8 @@ const envSchema = z
     RATE_LIMIT_DISABLED: bool.default(false),
     /** Shared secret the API presents to the web app to purge ISR caches after publishing. */
     REVALIDATE_SECRET: z.string().optional().default(""),
+    /** Bearer secret for the scheduled maintenance endpoint (Vercel Cron sends `Authorization: Bearer $CRON_SECRET`). */
+    CRON_SECRET: z.string().optional().default(""),
   })
   .superRefine((env, ctx) => {
     const prod = env.NODE_ENV === "production";

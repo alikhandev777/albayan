@@ -6,6 +6,7 @@ import { CommonModule } from "./common/common.module";
 import { AllExceptionsFilter } from "./common/http-exception.filter";
 import { ENV, type Env } from "./config/env";
 import { DatabaseModule } from "./database/database.module";
+import { CronController } from "./health/cron.controller";
 import { HealthController } from "./health/health.controller";
 import { NotificationsModule } from "./notifications/notifications.module";
 import { RfqModule } from "./rfq/rfq.module";
@@ -40,7 +41,7 @@ export class AppModule {
         CatalogueModule,
         AdminModule,
       ],
-      controllers: [HealthController],
+      controllers: [HealthController, CronController],
       providers: [
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
       ],

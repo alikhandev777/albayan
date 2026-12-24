@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger, type OnApplicationShutdown, type OnModuleIn
 import { and, eq, lt, lte, sql } from "drizzle-orm";
 import { outboxEvents, type Database } from "@albayan/database";
 import { DB } from "../database/database.module";
+import { background } from "../common/background";
 import { ENV, type Env } from "../config/env";
 import { EmailService } from "./email.service";
 import { renderContactEmail, renderRfqSubmittedEmail, type RfqSubmittedPayload } from "./rfq-email.template";
@@ -38,7 +39,12 @@ export class NotificationsService implements OnModuleInit, OnApplicationShutdown
 
   /** Fire-and-forget nudge right after commit so staff are notified within seconds, not at the next poll. */
   kick(): void {
-    setImmediate(() => void this.processPending().catch((err) => this.logger.error({ err }, "outbox kick failed")));
+    // `background` keeps a serverless invocation alive until delivery finishes; on a normal server it just runs.
+    background(
+      new Promise<void>((resolve) => setImmediate(resolve))
+        .then(() => this.processPending())
+        .catch((err) => this.logger.error({ err }, "outbox kick failed")),
+    );
   }
 
   async processPending(limit = 10): Promise<number> {

@@ -1,7 +1,8 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/main.ts"],
+  // main: long-running server (Docker/Railway). vercel: serverless handler loaded by api/index.js on Vercel.
+  entry: ["src/main.ts", "src/vercel.ts"],
   format: ["cjs"],
   target: "node22",
   platform: "node",
