@@ -1,9 +1,9 @@
 name: CI
 
+# Automatic CI triggers disabled at repository owner's request.
+# Keep a manual workflow to allow optional checks when needed.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
