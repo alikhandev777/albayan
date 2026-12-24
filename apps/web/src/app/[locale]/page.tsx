@@ -8,7 +8,6 @@ import { ProductCard } from "@/components/catalogue/product-card";
 import { BrandRibbon } from "@/components/marketing/brand-ribbon";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { HeroBackdrop } from "@/components/marketing/hero-backdrop";
-import { HeroSheet } from "@/components/marketing/hero-sheet";
 import { ProcessSteps } from "@/components/marketing/process-steps";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { SectorGrid, sectorList } from "@/components/marketing/sector-grid";
@@ -18,7 +17,6 @@ import { SearchBox } from "@/components/site/search-box";
 import { getBrands, getCategories, getContent, getFurniture, getSettings, tags } from "@/lib/api.server";
 import { list, obj, text } from "@/lib/content";
 import { assertLocale, localePath } from "@/lib/locale";
-import { sitePhoto } from "@/lib/photos";
 import { buildMetadata } from "@/lib/seo";
 import { loc, productCountLabel } from "@/lib/utils";
 
@@ -57,7 +55,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const abdos = brands.find((b) => b.slug === "abdos");
   const about = list<string>(blocks, "about.company", "paragraphs", locale);
   const aboutText = (f: string) => text(blocks, "about.company", f, locale);
-  const photos = { lab: sitePhoto("hero-lab"), room: sitePhoto("hero-room") };
   const headline = hero("headline", m.meta.tagline);
   const intro = hero("intro", "");
 
@@ -94,9 +91,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ) : null}
             </div>
           </div>
-          {!(photos.lab && photos.room) ? <HeroSheet m={m} /> : null}
         </Container>
-        {photos.lab && photos.room ? <HeroBackdrop lab={photos.lab} room={photos.room} /> : null}
+        <HeroBackdrop />
       </section>
 
       {/* ── Brand ribbon ─────────────────────────────────────── */}
