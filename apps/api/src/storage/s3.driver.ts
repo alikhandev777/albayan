@@ -9,8 +9,9 @@ export class S3StorageDriver implements StorageDriver {
 
   constructor(private readonly env: Env) {
     this.client = new S3Client({
-      region: "auto",
-      endpoint: `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      region: env.S3_REGION || "auto",
+      endpoint: env.S3_ENDPOINT || `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      forcePathStyle: env.S3_FORCE_PATH_STYLE,
       credentials: { accessKeyId: env.R2_ACCESS_KEY_ID, secretAccessKey: env.R2_SECRET_ACCESS_KEY },
       maxAttempts: 3,
       requestHandler: { requestTimeout: 10_000, connectionTimeout: 5_000 },

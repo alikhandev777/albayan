@@ -3,8 +3,9 @@ import type { NextConfig } from "next";
 const apiOrigin = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
 const cdn = process.env.R2_PUBLIC_BASE_URL ? new URL(process.env.R2_PUBLIC_BASE_URL) : null;
 const isProd = process.env.NODE_ENV === "production";
-// RFQ attachments are PUT straight from the browser to R2 presigned URLs (https://<bucket>.<account>.r2.cloudflarestorage.com).
-const uploadOrigin = "https://*.r2.cloudflarestorage.com";
+// RFQ attachments are PUT straight from the browser to presigned URLs: Cloudflare R2
+// (https://<bucket>.<account>.r2.cloudflarestorage.com) or Neon Object Storage (https://<branch>.storage.<cell>.<region>.aws.neon.tech).
+const uploadOrigin = "https://*.r2.cloudflarestorage.com https://*.aws.neon.tech";
 
 // Next's own bootstrap uses inline scripts, so a strict nonce-based script-src would force every page to render
 // dynamically and defeat ISR. Everything else is locked down.

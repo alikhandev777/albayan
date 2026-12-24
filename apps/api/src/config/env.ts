@@ -47,6 +47,14 @@ const envSchema = z
     R2_BUCKET_PUBLIC: z.string().optional().default(""),
     R2_BUCKET_PRIVATE: z.string().optional().default(""),
     R2_PUBLIC_BASE_URL: z.string().optional().default(""),
+    /**
+     * Any other S3-compatible store (e.g. Neon Object Storage): its endpoint URL. Empty = Cloudflare R2, derived from
+     * R2_ACCOUNT_ID. The R2_* key and bucket variables are used either way.
+     */
+    S3_ENDPOINT: z.string().optional().default(""),
+    S3_REGION: z.string().optional().default("auto"),
+    /** Path-style addressing (https://endpoint/bucket/key). Required by Neon Object Storage. */
+    S3_FORCE_PATH_STYLE: bool.default(false),
     UPLOAD_MAX_IMAGE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
     UPLOAD_MAX_DOCUMENT_BYTES: z.coerce.number().int().positive().default(20 * 1024 * 1024),
     RFQ_MAX_TOTAL_UPLOAD_BYTES: z.coerce.number().int().positive().default(60 * 1024 * 1024),
@@ -77,7 +85,9 @@ const envSchema = z
       ctx.addIssue({ code: "custom", path: ["STORAGE_DRIVER"], message: "must be s3 in production" });
     }
     if (env.STORAGE_DRIVER === "s3") {
-      for (const k of ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_PUBLIC", "R2_BUCKET_PRIVATE"] as const) {
+      const required: Array<"R2_ACCOUNT_ID" | "R2_ACCESS_KEY_ID" | "R2_SECRET_ACCESS_KEY" | "R2_BUCKET_PUBLIC" | "R2_BUCKET_PRIVATE"> = ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_PUBLIC", "R2_BUCKET_PRIVATE"];
+      if (!env.S3_ENDPOINT) required.unshift("R2_ACCOUNT_ID");
+      for (const k of required) {
         if (!env[k]) ctx.addIssue({ code: "custom", path: [k], message: "required when STORAGE_DRIVER=s3" });
       }
     }
