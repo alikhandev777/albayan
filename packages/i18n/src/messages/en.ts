@@ -358,6 +358,7 @@ export const en = {
     menuFurnitureRanges: "Furniture ranges",
     menuFurnitureCta: "Send a drawing or room size and we prepare a layout quotation.",
     heroSearchHint: "Search by product name, brand or catalogue number",
+    heroSearchHintShort: "Product, brand or code",
     heroPopular: "Popular",
     heroSheetLab: "Laboratory bench",
     heroSheetRoom: "Classroom layout",

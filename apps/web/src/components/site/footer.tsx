@@ -18,7 +18,7 @@ export function Footer({ locale, m, settings, categories = [], ranges = [] }: Pr
   ] as const;
   const lab = categories.filter((x) => !x.parentSlug).slice(0, 8);
   const heading = "mb-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-line";
-  const item = "text-white/80 transition-colors hover:text-white";
+  const item = "inline-block py-1.5 text-white/80 transition-colors hover:text-white lg:py-0";
   return (
     <footer className="relative mt-4 overflow-hidden bg-navy text-white">
       <div aria-hidden className="hidden" />

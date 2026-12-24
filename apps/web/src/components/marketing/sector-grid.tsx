@@ -18,8 +18,8 @@ export function sectorList(m: Messages): Array<{ Icon: LucideIcon; label: string
 export function SectorGrid({ m }: { m: Messages }) {
   return (
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
-      {sectorList(m).map(({ Icon, label }) => (
-        <li key={label} className="group flex min-h-32 flex-col justify-between gap-6 bg-white p-5 transition-colors hover:text-teal">
+      {sectorList(m).map(({ Icon, label }, i, all) => (
+        <li key={label} className={`group flex ${i === all.length - 1 && all.length % 2 === 1 ? "max-lg:col-span-full" : ""} min-h-32 flex-col justify-between gap-6 bg-white p-5 transition-colors hover:text-teal`}>
           <Icon className="size-7 text-teal transition-transform group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden />
           <span className="font-semibold leading-snug text-navy">{label}</span>
         </li>

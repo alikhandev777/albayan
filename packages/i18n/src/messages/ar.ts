@@ -358,6 +358,7 @@ export const ar: Messages = {
     menuFurnitureRanges: "مجموعات الأثاث",
     menuFurnitureCta: "أرسل لنا مخططًا أو مقاسات الغرفة ونعدّ لك عرض سعر للتصميم.",
     heroSearchHint: "ابحث باسم المنتج أو العلامة التجارية أو رقم الكتالوج",
+    heroSearchHintShort: "منتج أو علامة أو رمز",
     heroPopular: "الأكثر طلبًا",
     heroSheetLab: "طاولة مختبر",
     heroSheetRoom: "تخطيط فصل دراسي",

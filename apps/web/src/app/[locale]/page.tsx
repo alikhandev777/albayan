@@ -66,8 +66,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#fbfefe] to-[#f1f9fb] lg:min-h-[calc(100dvh-7.5rem)]">
-        <Container className="relative z-10 grid w-full items-center gap-10 py-12 sm:py-16 lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-[minmax(0,54%)_1fr] lg:gap-8 lg:py-10">
+      <section className="relative isolate flex flex-col overflow-hidden lg:block bg-gradient-to-b from-white via-[#fbfefe] to-[#f1f9fb] lg:min-h-[calc(100dvh-7.5rem)]">
+        <Container className="relative z-10 grid w-full items-center gap-10 pb-12 pt-6 sm:pb-16 sm:pt-10 lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-[minmax(0,54%)_1fr] lg:gap-8 lg:py-10">
           <div className="relative z-10 space-y-5 lg:space-y-6">
             <h1 className={cn("rise text-[2.4rem] font-bold leading-[1.06] tracking-tight sm:text-5xl xl:text-[3.4rem] lg:[@media(max-height:820px)]:text-[2.5rem] lg:[@media(max-height:820px)]:leading-[1.08]", "text-navy")} style={{ ["--d" as string]: "0.06s" }} lang={headline.lang}>{headline.text}</h1>
             {intro.text ? <p className={cn("rise max-w-xl text-base leading-relaxed lg:[@media(max-height:820px)]:line-clamp-3 sm:text-lg lg:[@media(max-height:820px)]:text-base", "text-muted")} style={{ ["--d" as string]: "0.14s" }} lang={intro.lang}>{intro.text}</p> : null}
@@ -80,9 +80,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
             <div className="rise max-w-xl space-y-3" style={{ ["--d" as string]: "0.3s" }}>
-              <SearchBox locale={locale} placeholder={k.heroSearchHint} label={m.header.searchLabel} submitLabel={m.common.search} />
+              <SearchBox locale={locale} placeholder={k.heroSearchHint} shortPlaceholder={k.heroSearchHintShort} label={m.header.searchLabel} submitLabel={m.common.search} />
               {topCategories.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2 px-1 text-sm lg:[@media(max-height:820px)]:hidden">
+                <div className="hidden flex-wrap items-center gap-2 px-1 text-sm lg:flex lg:[@media(max-height:820px)]:hidden">
                   <span className="font-semibold text-muted">{k.heroPopular}:</span>
                   {topCategories.slice(0, 4).map((c) => (
                     <Link key={c.id} href={localePath(locale, `/lab-products/${c.slug}`)} className="rounded-full border border-navy/40 bg-white px-3 py-1 font-medium text-navy hover:bg-mint-deep" lang={loc(c, "name", locale).lang}>{loc(c, "name", locale).text}</Link>
